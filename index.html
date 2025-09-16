@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind CSS Image Gallery with Modal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div x-data="{ open: false, imgSrc: '' }" class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">Image Gallery</h1>
+    
+    <!-- Image Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <template x-for="i in 8" :key="i">
+        <img 
+          :src="`https://picsum.photos/500/300?random=${i}`" 
+          @click="open = true; imgSrc = `https://picsum.photos/1000/600?random=${i}`" 
+          class="cursor-pointer rounded-lg shadow-lg transform hover:scale-105 transition duration-300 ease-in-out"
+          alt="Gallery Image"
+        >
+      </template>
+    </div>
+
+    <!-- Modal -->
+    <div 
+      x-show="open" 
+      x-transition.opacity 
+      class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50"
+    >
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Close Button -->
+        <button 
+          @click="open = false" 
+          class="absolute -top-4 -right-4 bg-white text-black rounded-full p-2 shadow-lg hover:bg-gray-200"
+        >
+          ✕
+        </button>
+
+        <!-- Enlarged Image -->
+        <img :src="imgSrc" class="rounded-xl shadow-2xl max-h-[80vh] mx-auto" alt="Preview">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
